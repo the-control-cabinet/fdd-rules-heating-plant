@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.5.1] - 2026-12-01 (batch 22)
+- Status: F2, F15 and F16 live since the opto board was commissioned (17 Nov) and F5 live on the boiler gauge box; '(Design Stage)' removed from the title.
+
 ## [0.5.0] - 2026-11-11 (evening)
 - First rules live as HA alerts (F1/F17, F7, F9, F10, F18, F19, F20), F2/F5/F15/F16 written and gated until their inputs are commissioned; doc 02 mapping and the heat-demand vs relay-demand lesson; F18/F19 wording; README status.
 

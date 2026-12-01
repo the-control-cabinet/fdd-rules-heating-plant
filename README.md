@@ -1,9 +1,8 @@
-# Fault Detection and Diagnostics (FDD) Rules for a Heating Plant (Design Stage)
-
+# Fault Detection and Diagnostics (FDD) Rules for a Heating Plant
 **Rule-based fault detection on data the plant already produces, as modern BMS analytics platforms do: short-cycling, firing without demand, low delta-T, pressure decay, sensor drift and disagreement, stuck zones and comfort complaints, each with explicit logic, persistence, a likely cause and a recommended action, feeding the alarm strategy.**
 
 [![YouTube](https://img.shields.io/badge/YouTube-The%20Control%20Cabinet-red?logo=youtube)](https://www.youtube.com/channel/UC5Cupmz7vlfcodpCX7k8iuQ)
-[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet/the-control-cabinet)
+[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet)
 ![Domain](https://img.shields.io/badge/BMS-FDD%20analytics-blue)
 ![Status](https://img.shields.io/badge/Status-First%20rules%20live-yellowgreen)
 
@@ -26,7 +25,7 @@
 | **F1 short-cycling: confirmed on real data** (4-8 min cycles at low load) | ✅ Evidence recorded ([doc 03](docs/03-validation.md)) |
 | F5 pressure-decay baseline (top-up about every two weeks) | ✅ Recorded |
 | F13, F15, F16 from the junction box survey | ✅ Written; need opto inputs to run |
-| **Rules running live as HA alerts** (F1/F17, F5, F7, F9, F10, F18, F19, F20 now; F2, F15, F16 gated until the opto board's mains side) | ✅ Live 11 Nov ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026)) · ⏳ true/false-positive log |
+| **Rules running live as HA alerts** (F1/F17, F2, F5, F7, F9, F10, F15, F16, F18, F19, F20; the opto gates came off when the board was commissioned on 17 Nov) | ✅ Live 11 Nov, opto rules from 17 Nov ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026)) · ⏳ true/false-positive log |
 
 ## Why FDD, not just alarms
 
@@ -62,8 +61,8 @@ flowchart LR
 | F12 | Outdoor sensor disagreement | Weather station + online | Inputs live |
 | F13 | Overrun with no flow path (no bypass) | Flow temp + switched live | Bypass required regardless |
 | F14 | Restricted radiator circuit | ΔT + zones | Inputs live |
-| F15 | Cylinder relay calling, stat not passing | Opto + RAMSES-II | Alert written, gated until opto |
-| F16 | Hot water disabled by the timer | Opto + RAMSES-II | Alert written, gated until opto |
+| F15 | Cylinder relay calling, stat not passing | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
+| F16 | Hot water disabled by the timer | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
 | F17-F20 | Low flow, cylinder not warming, inlet overpressure, implausible sensor | Plant monitoring | **Live alerts** (F18 on heat demand) |
 
 Full logic, persistence, causes and actions: [doc 01](docs/01-rules.md).
@@ -94,7 +93,7 @@ Each rule is run against history and scored on **true and false positives** befo
 
 ## Roadmap
 - [x] First rules live as HA alerts: F1/F17, F7, F9, F10, F18, F19, F20 (11 Nov) ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026))
-- [ ] F2, F15, F16 once the opto board's mains side is live (written, gated); F5 once the boiler gauge box is built (written, gated)
+- [x] F2, F15, F16 live since the opto board was commissioned (17 Nov); F5 live on the boiler gauge box
 - [ ] F3/F4 as alerts (inputs live)
 - [ ] F13 validated against the boiler fault history and overrun data
 - [ ] Validation against history
