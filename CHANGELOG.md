@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0] - 2026-12-02 (batch 23)
+- **New doc 04 fault log** and `data/fdd-log.csv`: six entries back-filled from the plant records (F1 short cycling, F5 leak and a pump-start false positive, F19 right relief valve, F10 board drops, F20 disconnected-sensor false positive), each with verdict, root cause and action.
+- README status table: fault log row.
+
 ## [0.5.1] - 2026-12-01 (batch 22)
 - Status: F2, F15 and F16 live since the opto board was commissioned (17 Nov) and F5 live on the boiler gauge box; '(Design Stage)' removed from the title.
 

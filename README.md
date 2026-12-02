@@ -25,7 +25,8 @@
 | **F1 short-cycling: confirmed on real data** (4-8 min cycles at low load) | ✅ Evidence recorded ([doc 03](docs/03-validation.md)) |
 | F5 pressure-decay baseline (top-up about every two weeks) | ✅ Recorded |
 | F13, F15, F16 from the junction box survey | ✅ Written; need opto inputs to run |
-| **Rules running live as HA alerts** (F1/F17, F2, F5, F7, F9, F10, F15, F16, F18, F19, F20; the opto gates came off when the board was commissioned on 17 Nov) | ✅ Live 11 Nov, opto rules from 17 Nov ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026)) · ⏳ true/false-positive log |
+| **Rules running live as HA alerts** (F1/F17, F2, F5, F7, F9, F10, F15, F16, F18, F19, F20; the opto gates came off when the board was commissioned on 17 Nov) | ✅ Live 11 Nov, opto rules from 17 Nov ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026)) |
+| **Fault log** (true and false positives, root cause, action) | ✅ Started 2 Dec: 6 entries, 4 true and 2 false positives, both false ones fixed in the rule ([doc 04](docs/04-fault-log.md)) |
 
 ## Why FDD, not just alarms
 
@@ -90,6 +91,7 @@ Each rule is run against history and scored on **true and false positives** befo
 | [01 Rule catalogue](docs/01-rules.md) | Logic, persistence, cause, action |
 | [02 Implementation](docs/02-implementation.md) | Where rules run; outputs; severity |
 | [03 Validation](docs/03-validation.md) | Testing rules against history |
+| [04 Fault log](docs/04-fault-log.md) | Every firing: verdict, root cause, action |
 
 ## Roadmap
 - [x] First rules live as HA alerts: F1/F17, F7, F9, F10, F18, F19, F20 (11 Nov) ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026))
