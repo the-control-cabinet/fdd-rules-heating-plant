@@ -11,6 +11,8 @@
 > - **Rules:** each one has a condition, a persistence time, a severity, a probable cause and an action, so it isn't just an alarm, it's a diagnosis.
 > - **Implementation:** HA template sensors or Node-RED (on the supervisory layer); results feed the alarm register at P3/P4.
 > - **Validation:** each rule tested against historical data (true and false positives).
+>
+> **Where it stands (9 Dec 2026):** F1-F22 written, most running live as HA alerts; F21 (zone valve letting by) and F22 (single-zone overshoot) added 9 Dec after analysis found both faults first, with a live package; fault log 8 entries, 6 true.
 
 **Portfolio position:** Management level · analytics. Inputs from: [plant monitoring](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome) · [Evohome/RAMSES](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration) · [water metering](https://github.com/the-control-cabinet/mains-water-metering-modbus-rtu). Outputs to: [alarm strategy](https://github.com/the-control-cabinet/alarm-and-trend-strategy)
 
@@ -20,7 +22,7 @@
 
 | Item | Status |
 |---|---|
-| Rule catalogue F1-F20 (logic, persistence, cause, action) | ✅ Written ([doc 01](docs/01-rules.md)) |
+| Rule catalogue F1-F22 (logic, persistence, cause, action) | ✅ Written ([doc 01](docs/01-rules.md)); F21 zone valve let-by and F22 single-zone overshoot added 9 Dec, both found by analysis first |
 | Implementation approach (HA templates / Node-RED, alarm routing) | 📐 Designed ([doc 02](docs/02-implementation.md)) |
 | **F1 short-cycling: confirmed on real data** (4-8 min cycles at low load) | ✅ Evidence recorded ([doc 03](docs/03-validation.md)) |
 | F5 pressure-decay baseline (top-up about every two weeks) | ✅ Recorded |
@@ -65,6 +67,7 @@ flowchart LR
 | F15 | Cylinder relay calling, stat not passing | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
 | F16 | Hot water disabled by the timer | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
 | F17-F20 | Low flow, cylinder not warming, inlet overpressure, implausible sensor | Plant monitoring | **Live alerts** (F18 on heat demand) |
+| F21-F22 | Zone valve letting by, single-zone manifold overshoot | Plant monitoring + RAMSES zone demand | **Live 9 Dec** ([`plant_fdd_f21_f22.yaml`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/config/homeassistant/packages/plant_fdd_f21_f22.yaml); alarms A048, A049) |
 
 Full logic, persistence, causes and actions: [doc 01](docs/01-rules.md).
 

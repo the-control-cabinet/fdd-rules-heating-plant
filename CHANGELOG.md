@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.0] - 2026-12-09 (batch 34)
+- **Rules F21 (zone valve letting by) and F22 (single-zone manifold overshoot)**, both found by analysis before a rule existed; doc 01 origin note; **live** as HA package `plant_fdd_f21_f22.yaml` (heating repo), alarms A048/A049.
+- **Fault log:** F22 (5 Dec) and F21 (9 Dec) added; F5 and F19 root causes updated (Hall share not heat-driven; right expansion relief valve lifting at ~3.6 bar). valve abbreviations replaced with full names. README status.
+- README: dated "Where it stands (9 Dec 2026)" line added.
+
 ## [0.6.0] - 2026-12-02 (batch 23)
 - **New doc 04 fault log** and `data/fdd-log.csv`: six entries back-filled from the plant records (F1 short cycling, F5 leak and a pump-start false positive, F19 right relief valve, F10 board drops, F20 disconnected-sensor false positive), each with verdict, root cause and action.
 - README status table: fault log row.
