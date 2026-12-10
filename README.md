@@ -12,7 +12,7 @@
 > - **Implementation:** HA template sensors or Node-RED (on the supervisory layer); results feed the alarm register at P3/P4.
 > - **Validation:** each rule tested against historical data (true and false positives).
 >
-> **Where it stands (9 Dec 2026):** F1-F22 written, most running live as HA alerts; F21 (zone valve letting by) and F22 (single-zone overshoot) added 9 Dec after analysis found both faults first, with a live package; fault log 8 entries, 6 true.
+> **Where it stands (10 Dec 2026):** F1-F22 written, most running live as HA alerts; F21 (zone valve letting by) fired live on 9 and 10 Dec, both true, and led to a head-off test that put the fault in the valve body; F22 (single-zone overshoot) live; fault log 9 entries, 7 true.
 
 **Portfolio position:** Management level · analytics. Inputs from: [plant monitoring](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome) · [Evohome/RAMSES](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration) · [water metering](https://github.com/the-control-cabinet/mains-water-metering-modbus-rtu). Outputs to: [alarm strategy](https://github.com/the-control-cabinet/alarm-and-trend-strategy)
 

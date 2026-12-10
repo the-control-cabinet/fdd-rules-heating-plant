@@ -11,11 +11,13 @@ A running log of every time a rule fired, or should have, with the verdict and w
 | 22 Nov | F10 | Control-room board drops, ~2.3/h | ✅ True | Home Assistant freezing 10-11 s every ~10 min (Android TV integration) plus the board's message rate | Integration disabled; traffic-cut build, ~96 % fewer drops ([doc 19](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/19-control-room-esp-api-drops.md)) | 1 Dec |
 | 1 Dec | F20 (A002) | Boiler pressure 0 bar for ~5 min | ❌ False (sensor) | Junction box disturbed; the low-pressure alert fired on a disconnected sensor | Low-pressure alert suppressed when the pin is < 0.2 V; reported as a sensor fault instead | 1 Dec |
 | 5 Dec | F22 (manifold too-hot alert) | Manifold flow 60-66 °C, 9-21 events a day | ✅ True | Single-zone flow through a thermostatic mixer with no bypass; Dining alone 54-153 min every morning via optimum start | Manifold bypass (plumber); single-zone starts on the decision list ([plant doc 10](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/10-understairs-ufh-and-circuits.md)) | open |
-| 9 Dec | F21 (found by analysis) | Left cylinder +0.4-1.8 K on 9 of 12 nights, valve unpowered, boiler firing for heating | ✅ True | Left 2-port zone valve letting by | Lever check, head-off test ([plant doc 05](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md)) | open |
+| 9 Dec | F21 (found by analysis; first live firing 16:26) | Left cylinder +0.4-1.8 K on 9 of 12 nights; live: +1.0 K/h during radiator heating | ✅ True | Left 2-port zone valve **body** passing (head-off test 10 Dec: +3.7 K in 1.5 h with the spindle at its closed stop) | Valve replacement (plumber), isolating valves, magnetite clean ([plant doc 05](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md)) | open |
+| 10 Dec | F21 (live, 06:48) | Left +1.8 K 06:00-07:00 while the right cylinder reheated | ✅ True | Same fault | As above (one push a day by design) | open |
 
 ## What the log says so far
 
-- **Six true positives out of eight.** Two of the true faults (F21, F22) were found by analysis before a rule existed, and became rules.
+- **Seven true positives out of nine.** F21's first two live firings were both true; the rule then guided a head-off test that located the fault in the valve body, not the head.
+- **Six true positives out of eight** (to 9 Dec). Two of the true faults (F21, F22) were found by analysis before a rule existed, and became rules.
 - **Four true positives out of the first six.** Both false positives came from the measurement, not the plant (a pump transient, a disconnected sensor), and each was fixed in the rule, not by raising a threshold.
 - **F20 (implausible sensor) earns its place by gating other rules:** a low-pressure alarm on a disconnected sensor is a sensor fault, not an empty system.
 - **F5 found a real fault but can't locate it.** Location needed a physical test (circuit isolation), which is a diagnosis step, not a rule.

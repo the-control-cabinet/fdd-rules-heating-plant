@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.7.1] - 2026-12-10 (batch 35)
+- Fault log: F21 first live firings (9 Dec 16:26, 10 Dec 06:48), both true; root cause narrowed to the valve body by a head-off test; log 9 entries, 7 true.
+
 ## [0.7.0] - 2026-12-09 (batch 34)
 - **Rules F21 (zone valve letting by) and F22 (single-zone manifold overshoot)**, both found by analysis before a rule existed; doc 01 origin note; **live** as HA package `plant_fdd_f21_f22.yaml` (heating repo), alarms A048/A049.
 - **Fault log:** F22 (5 Dec) and F21 (9 Dec) added; F5 and F19 root causes updated (Hall share not heat-driven; right expansion relief valve lifting at ~3.6 bar). valve abbreviations replaced with full names. README status.
