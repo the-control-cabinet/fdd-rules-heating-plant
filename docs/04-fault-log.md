@@ -16,6 +16,8 @@ A running log of every time a rule fired, or should have, with the verdict and w
 
 ## What the log says so far
 
+- **Ten true positives out of twelve** (to 13 Dec). F23 (phantom underfloor call) became a rule the day it was found in the data; F21 kept firing truthfully (12 and 13 Dec) and a history check showed the left valve had passed since at least 2 Dec, not since the head work.
+
 - **Seven true positives out of nine.** F21's first two live firings were both true; the rule then guided a head-off test that located the fault in the valve body, not the head.
 - **Six true positives out of eight** (to 9 Dec). Two of the true faults (F21, F22) were found by analysis before a rule existed, and became rules.
 - **Four true positives out of the first six.** Both false positives came from the measurement, not the plant (a pump transient, a disconnected sensor), and each was fixed in the rule, not by raising a threshold.

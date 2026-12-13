@@ -3,3 +3,4 @@ F1,2026-11-02,observed,,> 6 firings/hour,2 h,"Confirmed from filtered flow/retur
 F13,,,,,,awaiting boiler fault history (L1) and overrun flow-temperature data
 F15,,,,,,needs opto inputs IN3/IN4 + RAMSES relay states
 F16,,,,,,needs opto input IN2 + RAMSES DHW demand
+F23,2026-12-11/13,3,0,UFH relay on with all zone demands 0,30 s; push after 3 spells/day,"11 Dec: 14 spells 08:35-10:44 + 22:02, 22:22 (0.5 min each); none during the cold-day test (downstairs Heating Off); cause hub-internal"

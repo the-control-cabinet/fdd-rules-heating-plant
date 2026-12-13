@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.0] - 2026-12-13 (batch 38)
+- F23 phantom underfloor call (live 11 Dec, A051; package `plant_fdd_f23.yaml` in the plant monitoring repo); F24 mixing valve not mixing and F25 underfloor zone valve passing (planned, from the primary probe).
+- Fault log: F23 11 Dec; F21 12 and 13 Dec (true). Validation row for F23. README status; About text (F1-F23).
+
 ## [0.7.1] - 2026-12-10 (batch 35)
 - Fault log: F21 first live firings (9 Dec 16:26, 10 Dec 06:48), both true; root cause narrowed to the valve body by a head-off test; log 9 entries, 7 true.
 
