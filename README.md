@@ -12,7 +12,7 @@
 > - **Implementation:** HA template sensors or Node-RED (on the supervisory layer); results feed the alarm register at P3/P4.
 > - **Validation:** each rule tested against historical data (true and false positives).
 >
-> **Where it stands (13 Dec 2026):** F1-F23 written, most live as HA alerts; F23 (phantom underfloor call, a hub-internal demand with no zone asking) added 11 Dec; F21 true again 12 and 13 Dec (left valve passing since at least 2 Dec); F24 (mixing valve not mixing) and F25 (underfloor zone valve passing) planned from the new primary probe; fault log 12 entries, 10 true.
+> **Where it stands (15 Dec 2026):** F1-F25 written, most live as HA alerts; **F24 (mixing valve not mixing) and F25 (underfloor zone valve passing) live 14 Dec** from the primary probe; F23 phantom calls traced to the TPI cycle; F26 (zones asking at setpoint) sized at 13 min/day and not made a rule; a data-quality monitor checks the rules' inputs; fault log 13 entries, 11 true.
 
 **Portfolio position:** Management level · analytics. Inputs from: [plant monitoring](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome) · [Evohome/RAMSES](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration) · [water metering](https://github.com/the-control-cabinet/mains-water-metering-modbus-rtu). Outputs to: [alarm strategy](https://github.com/the-control-cabinet/alarm-and-trend-strategy)
 
@@ -67,6 +67,7 @@ flowchart LR
 | F15 | Cylinder relay calling, stat not passing | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
 | F16 | Hot water disabled by the timer | Opto + RAMSES-II | ✅ Live (opto commissioned 17 Nov) |
 | F17-F20 | Low flow, cylinder not warming, inlet overpressure, implausible sensor | Plant monitoring | **Live alerts** (F18 on heat demand) |
+| F24-F25 | Mixing valve not mixing, underfloor zone valve passing | Plant monitoring (primary probe) | **Live 14 Dec** ([`fdd_f24_f25.yaml`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/config/homeassistant/packages/fdd_f24_f25.yaml)); F26 (zones asking at setpoint) sized, not a rule |
 | F21-F22 | Zone valve letting by, single-zone manifold overshoot | Plant monitoring + RAMSES zone demand | **Live 9 Dec** ([`plant_fdd_f21_f22.yaml`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/config/homeassistant/packages/plant_fdd_f21_f22.yaml); alarms A048, A049) |
 
 Full logic, persistence, causes and actions: [doc 01](docs/01-rules.md).

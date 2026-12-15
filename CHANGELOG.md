@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.9.0] - 2026-12-15 (batch 40)
+- F24 and F25 live (14 Dec) with their thresholds from data; F23 cause traced to the TPI cycle; F26 assessed and not made a rule (13 min/day); data quality as a rule. Fault log: monitor catch (13 entries, 11 true); validation row F24-F25. README status.
+
 ## [0.8.0] - 2026-12-13 (batch 38)
 - F23 phantom underfloor call (live 11 Dec, A051; package `plant_fdd_f23.yaml` in the plant monitoring repo); F24 mixing valve not mixing and F25 underfloor zone valve passing (planned, from the primary probe).
 - Fault log: F23 11 Dec; F21 12 and 13 Dec (true). Validation row for F23. README status; About text (F1-F23).

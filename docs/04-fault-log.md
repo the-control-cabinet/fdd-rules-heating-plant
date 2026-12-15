@@ -13,9 +13,11 @@ A running log of every time a rule fired, or should have, with the verdict and w
 | 5 Dec | F22 (manifold too-hot alert) | Manifold flow 60-66 °C, 9-21 events a day | ✅ True | Single-zone flow through a thermostatic mixer with no bypass; Dining alone 54-153 min every morning via optimum start | Manifold bypass (plumber); single-zone starts on the decision list ([plant doc 10](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/10-understairs-ufh-and-circuits.md)) | open |
 | 9 Dec | F21 (found by analysis; first live firing 16:26) | Left cylinder +0.4-1.8 K on 9 of 12 nights; live: +1.0 K/h during radiator heating | ✅ True | Left 2-port zone valve **body** passing (head-off test 10 Dec: +3.7 K in 1.5 h with the spindle at its closed stop) | Valve replacement (plumber), isolating valves, magnetite clean ([plant doc 05](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md)) | open |
 | 10 Dec | F21 (live, 06:48) | Left +1.8 K 06:00-07:00 while the right cylinder reheated | ✅ True | Same fault | As above (one push a day by design) | open |
+| 14 Dec | Data quality (monitor, first evening) | "ufh_primary_change_30min missing" | ✅ True (configuration) | F25 read an entity id Home Assistant never created (`_30min`; HA made `_30_min` from the sensor's name), so F25 could never fire | Fixed the same evening (fdd_f24_f25 v1.2); lesson: check entity ids against a listing, never write them from the name | 14 Dec |
 
 ## What the log says so far
 
+- **Eleven true positives out of thirteen** (to 15 Dec). The new data-quality monitor's first catch was in the FDD itself: an F25 input that could never fire.
 - **Ten true positives out of twelve** (to 13 Dec). F23 (phantom underfloor call) became a rule the day it was found in the data; F21 kept firing truthfully (12 and 13 Dec) and a history check showed the left valve had passed since at least 2 Dec, not since the head work.
 
 - **Seven true positives out of nine.** F21's first two live firings were both true; the rule then guided a head-off test that located the fault in the valve body, not the head.
