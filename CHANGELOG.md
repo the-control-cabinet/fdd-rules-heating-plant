@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.10.0] - 2026-12-18 (batch 41)
+- Fault log: F1 short-cycling (true, F23 cause now named in the push); F5 cold-point false positive from the drained boiler (fixed: readings < 0.3 bar ignored); inlet floor-trend false positive on a held-up mains night (fixed: live inlet must be within 0.5 bar of expected); F20 manifold probe fault during rewiring (true, expected). Log 17 entries, 13 true. README status 18 Dec.
+
 ## [0.9.0] - 2026-12-15 (batch 40)
 - F24 and F25 live (14 Dec) with their thresholds from data; F23 cause traced to the TPI cycle; F26 assessed and not made a rule (13 min/day); data quality as a rule. Fault log: monitor catch (13 entries, 11 true); validation row F24-F25. README status.
 
