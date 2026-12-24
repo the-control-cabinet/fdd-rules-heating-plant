@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.11.0] - 2026-12-24 (batch 42)
+- Fault log: F23 (true), a false top-up and a false inlet drift from a supply sag; 20 entries, 14 true. F23 verdict now from zone demands. README status.
+
 ## [0.10.0] - 2026-12-18 (batch 41)
 - Fault log: F1 short-cycling (true, F23 cause now named in the push); F5 cold-point false positive from the drained boiler (fixed: readings < 0.3 bar ignored); inlet floor-trend false positive on a held-up mains night (fixed: live inlet must be within 0.5 bar of expected); F20 manifold probe fault during rewiring (true, expected). Log 17 entries, 13 true. README status 18 Dec.
 

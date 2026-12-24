@@ -12,7 +12,7 @@
 > - **Implementation:** HA template sensors or Node-RED (on the supervisory layer); results feed the alarm register at P3/P4.
 > - **Validation:** each rule tested against historical data (true and false positives).
 >
-> **Where it stands (18 Dec 2026):** fault log 17 entries, 13 true; two false positives from a drained boiler (service) and a held-up mains night, each fixed by a validity condition and confirmed next morning; F1 short-cycling pushes now name F23 phantom calls as the cause.
+> **Where it stands (24 Dec 2026):** fault log 20 entries, 14 true; the F23 phantom verdict corrected (pump state replaced by zone demands, because the pump lags the burner on real calls); two new false positives, both from inputs rather than plant: a top-up inferred from a pressure rebound, and an inlet drift caused by a sagging 5 V supply. Both now have a cross-check or a fix planned.
 >
 > **Where it stands (15 Dec 2026):** F1-F25 written, most live as HA alerts; **F24 (mixing valve not mixing) and F25 (underfloor zone valve passing) live 14 Dec** from the primary probe; F23 phantom calls traced to the TPI cycle; F26 (zones asking at setpoint) sized at 13 min/day and not made a rule; a data-quality monitor checks the rules' inputs; fault log 13 entries, 11 true.
 
@@ -30,7 +30,7 @@
 | F5 pressure-decay baseline (top-up about every two weeks) | ✅ Recorded |
 | F13, F15, F16 from the junction box survey | ✅ Written; need opto inputs to run |
 | **Rules running live as HA alerts** (F1/F17, F2, F5, F7, F9, F10, F15, F16, F18, F19, F20; the opto gates came off when the board was commissioned on 17 Nov) | ✅ Live 11 Nov, opto rules from 17 Nov ([doc 02](docs/02-implementation.md#live-alerts-11-nov-2026)) |
-| **Fault log** (true and false positives, root cause, action) | ✅ Started 2 Dec; 17 entries to 18 Dec, 13 true; every false positive fixed in the rule, not by a threshold ([doc 04](docs/04-fault-log.md)) |
+| **Fault log** (true and false positives, root cause, action) | ✅ Started 2 Dec; 20 entries to 24 Dec, 14 true; every false positive fixed in the rule, not by a threshold ([doc 04](docs/04-fault-log.md)) |
 
 ## Why FDD, not just alarms
 
